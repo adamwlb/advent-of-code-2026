@@ -1,8 +1,8 @@
 package io.github.adamwlb.aoc2026.day1
 
 import io.github.adamwlb.aoc2026.common.DayTest
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class Day1Test : DayTest<Day1>(1, ::Day1) {
