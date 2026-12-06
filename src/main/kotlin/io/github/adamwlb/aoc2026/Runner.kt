@@ -4,6 +4,7 @@ import io.github.adamwlb.aoc2026.day1.Day1
 import io.github.adamwlb.aoc2026.day2.Day2
 import io.github.adamwlb.aoc2026.day3.Day3
 import io.github.adamwlb.aoc2026.day4.Day4
+import io.github.adamwlb.aoc2026.day5.Day5
 
 fun main(args: Array<String>) {
     val day = args.singleOrNull()?.toIntOrNull() ?: error("Please enter a day number")
@@ -12,6 +13,7 @@ fun main(args: Array<String>) {
         2 -> day2()
         3 -> day3()
         4 -> day4()
+        5 -> day5()
         else -> error("Day $day hasn't been completed yet!")
     }
 }
@@ -38,4 +40,10 @@ fun day4() {
     val inputPath = "src/main/resources/day4.txt"
     println("Day 4 part 1: " + Day4(inputPath).part1())
     println("Day 4 part 2: " + Day4(inputPath).part2())
+}
+
+fun day5() {
+    val inputPath = "src/main/resources/day5.txt"
+    println("Day 5 part 1: " + Day5(inputPath).part1())
+    println("Day 5 part 2: " + Day5(inputPath).part2())
 }
