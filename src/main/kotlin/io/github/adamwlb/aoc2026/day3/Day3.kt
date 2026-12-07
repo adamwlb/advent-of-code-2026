@@ -60,15 +60,11 @@ class Day3(
 
     private fun getPointOffsetBy90DegreeVector(
         point: Point,
-        vector: Vector
-    ): Point {
-        return Point(point.row - vector.colDelta, point.col + vector.rowDelta)
-    }
+        vector: Vector,
+    ): Point = Point(point.row - vector.colDelta, point.col + vector.rowDelta)
 
     private fun getVector(
         first: Point,
-        second: Point
-    ): Vector {
-        return Vector(first.row - second.row, first.col - second.col)
-    }
+        second: Point,
+    ): Vector = Vector(first.row - second.row, first.col - second.col)
 }

@@ -18,32 +18,30 @@ class Day5(
         val input = File(inputPath).readText()
         val tokenPattern = Regex("\\[([^]]+)]")
         val buttons = mutableSetOf<MicrowaveButton>()
-
         for (match in tokenPattern.findAll(input)) {
             val token = match.groupValues[1]
-            val button =
-                when {
-                    token == "oct" -> Octal()
-                    token == "bksp" -> Backspace()
-                    token.startsWith("*") -> Multiply(token.drop(1).toInt())
-                    token.startsWith("/") -> Divide(token.drop(1).toInt())
-                    "->" in token -> {
-                        val digits = token.split("->")
-                        Replace(digits[0].toInt(), digits[1].toInt())
-                    }
-                    token.all(Char::isDigit) -> Append(token.toInt())
-                    else -> throw IllegalArgumentException("Unknown fancy microwave button: [$token]")
-                }
-
+            val button = toMicrowaveButton(token)
             buttons.add(button)
         }
-
         return buttons
     }
 
+    private fun toMicrowaveButton(token: String): MicrowaveButton =
+        when {
+            token == "oct" -> Octal()
+            token == "bksp" -> Backspace()
+            token.startsWith("*") -> Multiply(token.drop(1).toInt())
+            token.startsWith("/") -> Divide(token.drop(1).toInt())
+            "->" in token -> {
+                val digits = token.split("->")
+                Replace(digits[0].toInt(), digits[1].toInt())
+            }
+            token.all(Char::isDigit) -> Append(token.toInt())
+            else -> throw IllegalArgumentException("Unknown fancy microwave button: [$token]")
+        }
+
     fun getReachableNumbersWithPresses(noOfPresses: Int): Set<Int> {
         val reachableNumbers = mutableSetOf(0)
-
         repeat(noOfPresses) {
             val roundOutputs = mutableSetOf<Int>()
             for (btn in buttons) {
